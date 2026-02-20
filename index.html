@@ -51,6 +51,20 @@
         mark {
             font-family: "Ubuntu", sans-serif;
         }
+
+        @keyframes shadow-pulse {
+            0%, 100% {
+                box-shadow: 0 0 60px 16px rgba(251, 191, 36, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px 8px rgba(251, 191, 36, 0.4);
+            }
+        }
+
+        .group:hover .shadow-glow {
+            animation: shadow-pulse 2s ease-in-out infinite;
+            animation-delay: 0.3s;
+        }
     </style>
 </head>
 
@@ -58,8 +72,30 @@
     class="min-h-screen bg-gradient-to-t from-gray-50 via-gray-100 to-gray-200 dark:bg-gradient-to-r dark:from-gray-700 dark:via-gray-900 dark:to-black dark:text-white">
     <main class="container max-w-xl mx-auto pt-20 pb-10 px-10">
         <div class="flex flex-col md:flex-row justify-center md:justify-between md:items-center gap-y-10 mb-10">
-            <img class="self-center rounded-md" height="250" width="250" src="jelle.webp"
-                alt="Image of Jelle Bouwman" />
+            <div class="group relative self-center cursor-grab active:cursor-grabbing">
+                <!-- Shadow layer - explodes after borders, fades first on exit, then pulses -->
+                <div class="shadow-glow absolute inset-0 rounded-md shadow-none
+                            transition-shadow duration-300 ease-out delay-0 group-hover:delay-300
+                            group-hover:shadow-[0_0_60px_16px_rgba(251,191,36,0.5)]"></div>
+                
+                <img class="relative rounded-md block select-none pointer-events-none" 
+                     height="250" width="250" src="jelle.webp" draggable="false"
+                     alt="Image of Jelle Bouwman" />
+                
+                <!-- Decorative border effect in 4 parts when hovering over the image-->
+                <!-- bottom (first in, last out) - ease-out for smooth start -->
+                <span class="absolute bottom-0 left-0 h-1 w-0 rounded-full bg-amber-400 
+                             transition-all duration-75 ease-out delay-300 group-hover:delay-0 group-hover:w-full"></span>
+                <!-- right (second in, third out) - linear for constant flow -->
+                <span class="absolute bottom-0 right-0 h-0 w-1 rounded-full bg-amber-400 
+                             transition-all duration-75 ease-linear delay-[225ms] group-hover:delay-75 group-hover:h-full"></span>
+                <!-- top (third in, second out) - linear for constant flow -->
+                <span class="absolute top-0 right-0 h-1 w-0 rounded-full bg-amber-400 
+                             transition-all duration-75 ease-linear delay-150 group-hover:delay-150 group-hover:w-full"></span>
+                <!-- left (last in, first out) - ease-in for snappy finish -->
+                <span class="absolute top-0 left-0 h-0 w-1 rounded-full bg-amber-400 
+                             transition-all duration-75 ease-in delay-75 group-hover:delay-[225ms] group-hover:h-full"></span>
+            </div>
             <div>
                 <h1 class="text-center md:text-right text-xl">
                     Jelle Bouwman
